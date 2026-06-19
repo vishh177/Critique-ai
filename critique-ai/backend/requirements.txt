@@ -1,0 +1,6 @@
+langgraph
+   langchain-openai
+   pydantic
+   pypdf
+   fastapi
+   uvicorn

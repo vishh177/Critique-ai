@@ -1,0 +1,23 @@
+LLXI H,2080H
+MVI C,05H
+DCR C
+MOV B,C
+
+LOOP: LXI H,2080H
+      MOV C,B
+
+INNER: MOV A,M
+       INX H
+       MOV D,M
+       CMP D
+       JNC SKIP
+       MOV M,A
+       DCX H
+       MOV M,D
+       INX H
+
+SKIP:  DCR C
+       JNZ INNER
+       DCR B
+       JNZ LOOP
+HLT
